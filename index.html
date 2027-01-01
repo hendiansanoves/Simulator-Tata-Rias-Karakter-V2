@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Rias Karakter</title>
+<meta name="description" content="Simulator tata rias film, Broadcasting dan Perfilman SMK Negeri 7 Surakarta.">
+<meta name="theme-color" content="#142722">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="stylesheet" href="huruf/huruf.css">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Wajah pemeran dalam 3D"></canvas>
+<canvas id="kabur" aria-hidden="true"></canvas>
+
+<section id="lMuat"><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="96" height="94"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p><div class="palang"><i id="palang"></i></div><p id="kiat" role="status">Menyiapkan meja rias…</p></section>
+
+<section id="lAwal" hidden>
+  <header><img src="img/logo-smkn7.png" alt="Logo SMK Negeri 7 Surakarta" width="54" height="53"><p><b>SMK Negeri 7 Surakarta</b><br>Broadcasting dan Perfilman</p></header>
+  <div class="isi"><h1>Rias Karakter</h1><p>Selamat datang di ruang rias. Di simulator ini kamu menjadi penata rias film: ubah satu wajah 3D menjadi tokoh apa pun, lalu uji hasilnya di depan kamera.</p>
+  <form id="form"><label>Nama lengkap<input id="nama" maxlength="40" autocomplete="off" placeholder="contoh: Dimas Prasetyo" required></label><label>Kelas<input id="kelas" maxlength="20" autocomplete="off" placeholder="contoh: XI BP 1" required></label><button class="utama" id="mulai" disabled>Masuk ruang rias</button><button type="button" id="bTentang">Tentang simulator</button></form></div>
+  <aside id="tentang">
+    <section><h2>Yang dipelajari</h2><ul><li>Membaca naskah dan mengubahnya menjadi wajah tokoh</li><li>Gelap terang: alas, bayangan, sorotan, dan perona</li><li>Rias usia tua, lebam, luka, horor, dan paes pengantin Solo</li><li>Pengaruh cahaya dan jarak kamera pada riasan</li><li>Kontinuitas: riasan hari kedua harus sama dengan hari pertama</li></ul></section>
+    <section><h2>Yang dipraktikkan</h2><ul><li>Merias wajah 3D dengan spons, kuas, dan pensil</li><li>Mengerjakan enam naskah dengan nilai dan pembahasan</li><li>Menata, mengecat, dan mencukur rambut, alis, kumis, dan janggut</li><li>Memasang softlens, kacamata, tindik, dan tato tempel</li><li>Menguji riasan dengan berbagai ekspresi dan tiga cahaya lokasi</li><li>Membuat tokoh sendiri, lalu menyimpan laporan PDF</li></ul></section>
+  </aside>
+  <div id="pamer"><p><b id="pmN"></b><span id="pmK"></span></p><div id="pmT"></div></div>
+  <p class="kredit">Pengembang: <b>Noves Hendiansa, S.Sn.</b> <span id="info"></span></p>
+</section>
+
+<section id="lMisi" class="hal" hidden>
+  <header><div><h2>Panggilan rias hari ini</h2><p id="siswa"></p></div><nav><button id="bCara">Cara bermain</button><button id="bLapor">Laporan</button><button id="bLayar">Layar penuh</button><button id="bKeluar">Halaman awal</button></nav></header>
+  <ol id="misi"></ol>
+</section>
+
+<main id="hud" hidden>
+  <aside id="kiri"><header><h2 id="hJudul"></h2><button id="bNaskah">Naskah</button></header><button id="acuan" aria-label="Perbesar foto acuan"><img id="acuanG" alt="Foto acuan"><span>Foto acuan</span></button><ol id="butir"></ol><p id="jam" hidden></p></aside>
+  <aside id="kanan"><div id="pilihMode"><button id="mRias" aria-pressed="true">Rias</button><button id="mGaya" aria-pressed="false">Gaya</button><button id="mEks" aria-pressed="false">Ekspresi</button></div><p id="bahanN" role="status"></p><div id="bahan"></div><div id="gPilih" hidden></div></aside>
+  <div id="arah"></div>
+  <footer id="bawah"><div id="alat"></div><div id="atur"><label>Ukuran<input type="range" id="ukur" min="40" max="220" value="100"></label><label>Tebal<input type="range" id="tebal" min="15" max="100" value="70"></label><button id="bCermin" aria-pressed="false">Kiri kanan</button><button id="bBatal">Batalkan</button></div><div id="gTab" hidden></div><p id="eKet" hidden></p><div id="gAtur" hidden></div></footer>
+  <nav id="lanjut"><button id="bPulang">Kembali</button><button id="bUji" class="utama">Uji di kamera</button></nav>
+</main>
+
+<section id="lUji" hidden>
+  <div id="bingkai"><i></i><i></i><i></i><i></i><p id="uKet"></p></div>
+  <div id="uEks" role="group" aria-label="Ekspresi pemeran"></div>
+  <footer><div id="uSet"></div><div id="uShot"></div><button id="uJepret">Jepret</button><p id="uFoto"></p></footer>
+  <nav><button id="uKembali">Perbaiki riasan</button><button id="uSelesai" class="utama">Serahkan ke sutradara</button></nav>
+</section>
+
+<section id="lHasil" class="hal" hidden><header><div><h2 id="rJudul"></h2><p id="rKet"></p></div><nav><button id="rProses">Putar proses</button><button id="rUlang">Perbaiki riasan</button><button id="rPdf" class="utama">Unduh PDF</button><button id="rLagi">Panggilan lain</button></nav></header><div id="rIsi"></div></section>
+
+<section id="lPanel" class="panel" hidden><div class="kotak" id="kotak" role="dialog" aria-labelledby="pJudul"><header><h2 id="pJudul"></h2><button id="pTutup">Tutup</button></header><div id="pIsi"></div><footer id="pAksi"></footer></div></section>
+<p id="pesan" role="status" hidden></p>
+<section id="lPutar"><svg viewBox="0 0 120 80" width="120" aria-hidden="true"><rect x="8" y="16" width="30" height="54" rx="5" fill="none" stroke="currentColor" stroke-width="3" opacity=".4"/><rect x="58" y="34" width="54" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 20c14-8 30-6 40 6m0-10v10H72" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>Putar HP ke posisi mendatar supaya wajah dan alat riasnya terlihat.</p></section>
+
+<script src="pustaka/three.min.js"></script>
+<script src="wajah.js"></script>
+<script src="catrambut.js"></script>
+<script src="cukur.js"></script>
+<script src="aksesori.js"></script>
+<script src="softlens.js"></script>
+<script src="jenggot.js"></script>
+<script src="rias.js"></script>
+<script src="ekspresi.js"></script>
+<script src="ruang.js"></script>
+<script src="main.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>
